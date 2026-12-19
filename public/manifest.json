@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Origin \u2014 CORS, without the friction",
+  "short_name": "Origin",
+  "version": "1.1.0",
+  "minimum_chrome_version": "141",
+  "description": "A little less friction. Enable CORS response headers for one development tab, with native tab-isolated session rules.",
+  "permissions": ["activeTab", "storage", "declarativeNetRequestWithHostAccess", "sidePanel"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Origin \u00b7 Open CORS side panel",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none';"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

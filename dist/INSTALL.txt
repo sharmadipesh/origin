@@ -1,0 +1,32 @@
+ORIGIN — CHROME INSTALLATION
+
+1. Unzip this archive, if applicable, and keep the extracted folder in place.
+2. Open chrome://extensions in Google Chrome 141 or newer.
+3. Enable Developer mode (top right).
+4. Click Load unpacked and choose this folder containing manifest.json.
+5. Pin Origin from Chrome's Extensions puzzle menu.
+6. Open your development tab and click Origin to open its native side panel.
+   Turn the CORS switch on for that tab.
+7. Approve the first-use website-access prompt, then reload or retry your request.
+
+Click Origin again or the panel close button to hide it. Closing the panel keeps
+your CORS setting. Switching tabs updates the controls for the newly selected tab.
+
+Only the enabled tab is affected. The toolbar badge says ON while enabled.
+Switch it off to remove the override. Changing origins, closing the tab, browser
+restarts, and extension reloads clear activation. Other tabs start disabled.
+
+Origin modifies response headers, including successful OPTIONS responses. It
+cannot fix server-rejected preflights, authentication, TLS, mixed content, CSP,
+private-network permissions or cookie restrictions. Some site service-worker
+responses do not reach the network rules. Use only for trusted development tabs.
+
+No proxy, remote scripts, analytics or traffic logs. Website access is needed
+for arbitrary API hosts, but request rules always use a specific tab ID.
+
+Source project README.md includes build, usage, privacy, troubleshooting and
+test instructions. index.html is a workspace preview; sidepanel.html is the native panel UI.
+
+UPDATING: replace the loaded build folder with this version, then click Reload on
+Origin in chrome://extensions. No reinstall needed. Enable your tab again after
+the extension reload. Custom-header preferences are retained.
