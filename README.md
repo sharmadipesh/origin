@@ -6,6 +6,10 @@ One tab. One toggle. Back to building.
 
 Origin is a React-powered Chrome extension that handles common CORS response-header issues in the development tab you choose. A native side panel, smooth transitions, and a little less friction between localhost and your API.
 
+**[⬇ Download ZIP — includes the ready-to-use dist folder](https://github.com/sharmadipesh/origin/archive/refs/heads/main.zip)** · [View dist folder](dist/)
+
+Extract the ZIP, then load `origin-main/dist` in Chrome. No Node.js, npm, or build step needed.
+
 <p align="center">
   <img src="docs/images/origin-side-panel.png" alt="Origin's native Chrome side panel with CORS enabled for a local development tab" width="360">
 </p>
@@ -27,19 +31,13 @@ Origin is a React-powered Chrome extension that handles common CORS response-hea
 
 ## Install the included build
 
-Download this repository using **Code → Download ZIP** and extract it, or clone it:
+1. **[Download Origin ZIP](https://github.com/sharmadipesh/origin/archive/refs/heads/main.zip)** and extract it.
+2. Open `chrome://extensions` in Google Chrome **141 or later**.
+3. Enable **Developer mode** in the upper-right corner.
+4. Click **Load unpacked** and select **`origin-main/dist`** inside the extracted folder. Choose the `dist` folder containing `manifest.json`, rather than the repository's top-level folder.
+5. Pin **Origin** from Chrome's Extensions puzzle menu, open your development tab, and click Origin to get started.
 
-```sh
-git clone https://github.com/sharmadipesh/origin.git
-cd origin
-```
-
-The production build is included in `dist/`, so you can install without setting up Node.js.
-
-1. Open `chrome://extensions` in Google Chrome **141 or later**.
-2. Enable **Developer mode** in the upper-right corner.
-3. Click **Load unpacked** and select this project's **`dist`** folder (the one containing `manifest.json`).
-4. Pin **Origin** from Chrome's Extensions puzzle menu.
+The [dist folder](dist/) contains the ready-to-install extension. Keep the extracted folder in place after loading it in Chrome.
 
 Prefer a standalone extension ZIP? Run `npm run package` to create `release/origin-chrome.zip`. Unzip it before selecting **Load unpacked**. Chrome cannot load a ZIP directly. Keep the loaded folder in place.
 
@@ -69,6 +67,8 @@ Reloading/updating the extension clears session activation rules; enable your de
 Requires Node.js **22.12+** and npm.
 
 ```sh
+git clone https://github.com/sharmadipesh/origin.git
+cd origin
 npm ci
 npm run dev
 ```
